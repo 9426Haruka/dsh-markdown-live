@@ -43,12 +43,12 @@
 
 ## 自定义样式
 
-插件所有颜色都走 CSS 变量，可以在 DSH 的自定义样式里覆盖，例如：
+行内代码和代码块默认在输入框底色上叠加半透明背景，文字沿用宿主颜色。可以在 DSH 的自定义样式里分别覆盖这些 CSS 变量。
 
 ```css
 [data-composer-input] {
-  --dml-code-bg: #eceef0;        /* 行内代码背景 */
-  --dml-code-block-bg: #eceef0;  /* 代码块背景 */
+  --dml-code-bg: rgba(103, 119, 135, 0.125);        /* 行内代码背景 */
+  --dml-code-block-bg: rgba(103, 119, 135, 0.125);  /* 代码块背景 */
   --dml-mark-ink: rgba(127, 127, 127, 0.55); /* 语法标记颜色 */
 }
 ```
@@ -94,6 +94,8 @@
 ```bash
 node --check client.js
 ```
+
+运行 `node tests/code-themes.mjs > code-themes.html`，用浏览器打开生成的本地页面即可检查代码样式。浅色、深色和灰色输入框里的代码应清晰可读，光标所在行应沿用宿主背景。自定义样式和上层继承两组的代码块与行内代码应分别显示不同底色。
 
 ## License
 
